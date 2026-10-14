@@ -8,6 +8,10 @@ Entries for releases published before this file was added are summarized from ta
 
 ## [Unreleased]
 
+### Added
+
+- Added `Conn.SetDefensive`, wrapping `SQLITE_DBCONFIG_DEFENSIVE`, with the same name and signature as in `zombiezen.com/go/sqlite`.
+
 ### Changed
 
 - SQLite is compiled with `SQLITE_ENABLE_MATH_FUNCTIONS`, as SQLite's own `configure` build is, so `sqrt()`, `pow()`, `floor()`, `ln()` and the other math functions are available, in [#23](https://github.com/go-llsqlite/crawshaw/pull/23).
