@@ -8,6 +8,10 @@ Entries for releases published before this file was added are summarized from ta
 
 ## [Unreleased]
 
+### Added
+
+- Added `Conn.SetDefensive`, wrapping `SQLITE_DBCONFIG_DEFENSIVE`, with the same name and signature as in `zombiezen.com/go/sqlite`.
+
 ## [0.7.1] - 2026-11-30
 
 Maintenance release: no API or SQLite changes. Test-only dependencies changed, so modules that require crawshaw no longer pull the archived `frankban/quicktest` into their module graph.
