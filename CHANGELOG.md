@@ -15,6 +15,7 @@ Entries for releases published before this file was added are summarized from ta
 ### Fixed
 
 - Builds with clang no longer print `warning: unknown warning option '-Wno-stringop-overread'`. The GCC false-positive suppression is now a pragma that only GCC sees, in [#24](https://github.com/go-llsqlite/crawshaw/pull/24).
+- An authorizer no longer makes the process panic on an action code this package does not decode. It receives the action with `Action`, `Database` and `InnerMostTrigger` set, so it can deny it.
 
 ## [0.7.1] - 2026-11-30
 
