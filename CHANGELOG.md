@@ -14,6 +14,7 @@ Entries for releases published before this file was added are summarized from ta
 
 ### Changed
 
+- Updated SQLite to `3.54.1`. It includes the fix for a heap use-after-free in FTS5 that a `NEAR` query on a `trigram` table reaches in `3.53.0` (https://sqlite.org/src/info/9c018b02db).
 - SQLite is compiled with `SQLITE_ENABLE_MATH_FUNCTIONS`, as SQLite's own `configure` build is, so `sqrt()`, `pow()`, `floor()`, `ln()` and the other math functions are available, in [#23](https://github.com/go-llsqlite/crawshaw/pull/23).
 
 ### Fixed
