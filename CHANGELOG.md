@@ -8,6 +8,10 @@ Entries for releases published before this file was added are summarized from ta
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-11-30
+
+Maintenance release: no API or SQLite changes. Test-only dependencies changed, so modules that require crawshaw no longer pull the archived `frankban/quicktest` into their module graph.
+
 ### Changed
 
 - Migrated test assertions from the archived `github.com/frankban/quicktest` `v1.14.6` dependency to the maintained `github.com/go-quicktest/qt` `v1.102.0` fork in [#16](https://github.com/go-llsqlite/crawshaw/pull/16).
@@ -77,7 +81,8 @@ Entries for releases published before this file was added are summarized from ta
 
 - Removed `fs` and `sqlitex.InsertRandID`.
 
-[Unreleased]: https://github.com/go-llsqlite/crawshaw/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/go-llsqlite/crawshaw/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/go-llsqlite/crawshaw/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/go-llsqlite/crawshaw/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/go-llsqlite/crawshaw/compare/v0.5.5...v0.6.0
 [0.5.5]: https://github.com/go-llsqlite/crawshaw/compare/v0.5.4...v0.5.5
