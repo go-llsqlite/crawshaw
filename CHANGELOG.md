@@ -8,13 +8,26 @@ Entries for releases published before this file was added are summarized from ta
 
 ## [Unreleased]
 
+### Added
+
+- Added `Conn.SetDefensive`, wrapping `SQLITE_DBCONFIG_DEFENSIVE`, with the same name and signature as in `zombiezen.com/go/sqlite`, in [#21](https://github.com/go-llsqlite/crawshaw/pull/21).
+
+### Changed
+
+- Updated SQLite to `3.54.1`. It includes the fix for a heap use-after-free in FTS5 that a `NEAR` query on a `trigram` table reaches in `3.53.0` (https://sqlite.org/src/info/9c018b02db).
+- SQLite is compiled with `SQLITE_ENABLE_MATH_FUNCTIONS`, as SQLite's own `configure` build is, so `sqrt()`, `pow()`, `floor()`, `ln()` and the other math functions are available, in [#23](https://github.com/go-llsqlite/crawshaw/pull/23).
+
+### Fixed
+
+- Builds with clang no longer print `warning: unknown warning option '-Wno-stringop-overread'`. The GCC false-positive suppression is now a pragma that only GCC sees, in [#24](https://github.com/go-llsqlite/crawshaw/pull/24).
+- An authorizer no longer makes the process panic on an action code this package does not decode. It receives the action with `Action`, `Database` and `InnerMostTrigger` set, so it can deny it.
+
 ## [0.7.1] - 2026-11-30
 
 Maintenance release: no API or SQLite changes. Test-only dependencies changed, so modules that require crawshaw no longer pull the archived `frankban/quicktest` into their module graph.
 
 ### Changed
 
-- SQLite is compiled with `SQLITE_ENABLE_MATH_FUNCTIONS`, as SQLite's own `configure` build is, so `sqrt()`, `pow()`, `floor()`, `ln()` and the other math functions are available.
 - Migrated test assertions from the archived `github.com/frankban/quicktest` `v1.14.6` dependency to the maintained `github.com/go-quicktest/qt` `v1.102.0` fork in [#16](https://github.com/go-llsqlite/crawshaw/pull/16).
 
 ### Dependencies
