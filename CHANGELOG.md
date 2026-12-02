@@ -8,13 +8,20 @@ Entries for releases published before this file was added are summarized from ta
 
 ## [Unreleased]
 
+### Changed
+
+- SQLite is compiled with `SQLITE_ENABLE_MATH_FUNCTIONS`, as SQLite's own `configure` build is, so `sqrt()`, `pow()`, `floor()`, `ln()` and the other math functions are available, in [#23](https://github.com/go-llsqlite/crawshaw/pull/23).
+
+### Fixed
+
+- Builds with clang no longer print `warning: unknown warning option '-Wno-stringop-overread'`. The GCC false-positive suppression is now a pragma that only GCC sees, in [#24](https://github.com/go-llsqlite/crawshaw/pull/24).
+
 ## [0.7.1] - 2026-11-30
 
 Maintenance release: no API or SQLite changes. Test-only dependencies changed, so modules that require crawshaw no longer pull the archived `frankban/quicktest` into their module graph.
 
 ### Changed
 
-- SQLite is compiled with `SQLITE_ENABLE_MATH_FUNCTIONS`, as SQLite's own `configure` build is, so `sqrt()`, `pow()`, `floor()`, `ln()` and the other math functions are available.
 - Migrated test assertions from the archived `github.com/frankban/quicktest` `v1.14.6` dependency to the maintained `github.com/go-quicktest/qt` `v1.102.0` fork in [#16](https://github.com/go-llsqlite/crawshaw/pull/16).
 
 ### Dependencies
