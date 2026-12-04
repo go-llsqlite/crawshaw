@@ -8,19 +8,23 @@ Entries for releases published before this file was added are summarized from ta
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-03
+
+Adds `Conn.SetDefensive`, updates SQLite to `3.54.1` (which fixes an FTS5 heap use-after-free) and enables SQLite's math functions. Thanks to @louisabraham for all the changes in this release.
+
 ### Added
 
 - Added `Conn.SetDefensive`, wrapping `SQLITE_DBCONFIG_DEFENSIVE`, with the same name and signature as in `zombiezen.com/go/sqlite`, in [#21](https://github.com/go-llsqlite/crawshaw/pull/21).
 
 ### Changed
 
-- Updated SQLite to `3.54.1`. It includes the fix for a heap use-after-free in FTS5 that a `NEAR` query on a `trigram` table reaches in `3.53.0` (https://sqlite.org/src/info/9c018b02db).
+- Updated SQLite to `3.54.1`. It includes the fix for a heap use-after-free in FTS5 that a `NEAR` query on a `trigram` table reaches in `3.53.0` (https://sqlite.org/src/info/9c018b02db), in [#26](https://github.com/go-llsqlite/crawshaw/pull/26).
 - SQLite is compiled with `SQLITE_ENABLE_MATH_FUNCTIONS`, as SQLite's own `configure` build is, so `sqrt()`, `pow()`, `floor()`, `ln()` and the other math functions are available, in [#23](https://github.com/go-llsqlite/crawshaw/pull/23).
 
 ### Fixed
 
 - Builds with clang no longer print `warning: unknown warning option '-Wno-stringop-overread'`. The GCC false-positive suppression is now a pragma that only GCC sees, in [#24](https://github.com/go-llsqlite/crawshaw/pull/24).
-- An authorizer no longer makes the process panic on an action code this package does not decode. It receives the action with `Action`, `Database` and `InnerMostTrigger` set, so it can deny it.
+- An authorizer no longer makes the process panic on an action code this package does not decode. It receives the action with `Action`, `Database` and `InnerMostTrigger` set, so it can deny it, in [#22](https://github.com/go-llsqlite/crawshaw/pull/22).
 
 ## [0.7.1] - 2026-11-30
 
@@ -95,7 +99,8 @@ Maintenance release: no API or SQLite changes. Test-only dependencies changed, s
 
 - Removed `fs` and `sqlitex.InsertRandID`.
 
-[Unreleased]: https://github.com/go-llsqlite/crawshaw/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/go-llsqlite/crawshaw/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/go-llsqlite/crawshaw/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/go-llsqlite/crawshaw/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/go-llsqlite/crawshaw/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/go-llsqlite/crawshaw/compare/v0.5.5...v0.6.0
